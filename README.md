@@ -140,7 +140,7 @@ This protects a house. Standing the same design up for an organization, the chan
 
 **Central logging and detection.** The gateway's built-in IDS/IPS and per-rule logging is a start; at scale, flow logs and DNS logs ship to a SIEM with alerting on the interesting denials. The *attempt* (IoT device probing the server segment) is the signal, and today I'd only see it if I went looking.
 
-**Redundant DNS.** One Pi-hole is a single point of failure for name resolution on every internal segment. At home that's an annoyance; in an office it's an outage. At scale: a redundant resolver pair, health-checked, with the same blocklist policy applied to both.
+**Redundant DNS (fixed since I first wrote this).** One Pi-hole was a single point of failure for name resolution on every internal segment. At home that's an annoyance; in an office it's an outage. There are now two resolvers on separate hosts, with the blocklist and local-record policy synced from the first to the second. At scale I'd still add health checks and automatic failover in front of the pair.
 
 **Policy as code.** The firewall rule set lives in a GUI. At scale it should live in version control, reviewed, diffed, and deployed like any other change, so "who allowed IoT to reach that host, and when?" is a `git log` answer instead of an archaeology project.
 
